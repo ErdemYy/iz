@@ -1,6 +1,6 @@
 import { broadcastCrossTabEvent, isCrossTabRestoreLocked } from '../backup/crossTabLock';
 
-export const APP_VERSION = '1.0.0';
+export const APP_VERSION = '1.0.1';
 
 export interface PwaRuntimeState {
   supported: boolean;

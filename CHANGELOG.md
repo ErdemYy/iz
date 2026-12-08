@@ -2,6 +2,12 @@
 
 All notable changes to **İz** are documented in this file.
 
+## [1.0.1] — 2026-12-08
+
+### Fixed
+- **iOS Home Screen Icon (Apple Touch Icon):** Added root-level opaque `180×180` PNG icons (`/apple-touch-icon.png`, `/apple-touch-icon-180x180.png`, `/apple-touch-icon-precomposed.png`) so Cloudflare Workers SPA fallback (`not_found_handling: "single-page-application"`) no longer serves `text/html` to iOS Safari root icon probes (which caused iOS to display the fallback monogram letter `"İ"`).
+- **Safari Icon Cache Busting:** Added versioned icon paths (`-v101.png`) in `index.html`, `manifest.webmanifest`, and the auto-generated `iz-pwa-v1.0.1-*` Service Worker precache.
+
 ## [1.0.0] — 2026-12-08
 
 ### Added
