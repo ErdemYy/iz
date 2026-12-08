@@ -1,0 +1,11 @@
+{
+  // Cloudflare Workers Static Assets configuration for İz (Phase 06)
+  // Static-only hosting: no backend Worker script, no D1, no R2, no KV, no user accounts.
+  "name": "iz-app",
+  "compatibility_date": "2026-12-08",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "single-page-application"
+  }
+}

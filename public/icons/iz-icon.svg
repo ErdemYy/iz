@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="64" y1="32" x2="448" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FCFBF9" />
+      <stop offset="55%" stop-color="#F6EFE8" />
+      <stop offset="100%" stop-color="#EDE2D7" />
+    </linearGradient>
+    <linearGradient id="sun" x1="336" y1="146" x2="336" y2="236" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6B574" />
+      <stop offset="100%" stop-color="#EA9B56" />
+    </linearGradient>
+    <linearGradient id="peakLeft" x1="205" y1="220" x2="205" y2="410" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2E2D30" />
+      <stop offset="58%" stop-color="#8A7E78" />
+      <stop offset="100%" stop-color="#EFE5DC" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="peakRight" x1="325" y1="258" x2="325" y2="412" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#353438" />
+      <stop offset="58%" stop-color="#9A8E88" />
+      <stop offset="100%" stop-color="#EFE5DC" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="mistPeak" x1="256" y1="305" x2="256" y2="425" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D8CCC2" stop-opacity="0.92" />
+      <stop offset="100%" stop-color="#F0E6DD" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#bg)" />
+  <circle cx="338" cy="192" r="44" fill="url(#sun)" />
+  <path d="M76 410 L198 226 Q207 213 216 226 L334 410 Z" fill="url(#peakLeft)" />
+  <path d="M214 412 L318 264 Q327 252 336 264 L440 412 Z" fill="url(#peakRight)" />
+  <path d="M136 420 L218 318 Q226 308 234 318 L314 420 Z" fill="url(#mistPeak)" />
+  <path d="M238 422 L302 342 Q310 332 318 342 L386 422 Z" fill="url(#mistPeak)" />
+</svg>

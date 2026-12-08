@@ -1,0 +1,15 @@
+node_modules
+dist
+dist-ssr
+*.local
+.DS_Store
+test-results
+playwright-report
+*.izbackup
+.wrangler
+.dev.vars
+.env
+.env.*
+# Keep private local reference mockups and QA evidence strictly local (never push to public repo)
+References/
+docs/reports/evidence/
