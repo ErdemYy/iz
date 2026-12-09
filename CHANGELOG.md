@@ -2,6 +2,17 @@
 
 All notable changes to **İz** are documented in this file.
 
+## [1.1.0] — 2026-12-09
+
+### Added
+- **Cross-Platform Android Phone & Tablet PWA Support:**
+  - Real Chromium `beforeinstallprompt` capture in `swManager.ts` and minimal **"İz'i Cihazına Kur"** button inside **Profil → İz Hakkında** (hidden automatically when already running standalone), alongside platform-specific Android Chrome / Samsung Internet and iPhone / iPad Safari manual install guides.
+  - Added `192×192` adaptive maskable icon (`/icons/icon-192-maskable.png`) to `manifest.webmanifest` alongside existing `192×192`, `512×512`, and `512×512` maskable icons with verified 80% Android launcher safe-zone clearance.
+  - Added **Android System Back Button & Gesture Navigation** via History API (`pushState` / `popstate`) in `App.tsx`: closes Photo Viewer, sheets, modals (with 3-second accidental-back form protection), and sub-screens cleanly without trapping the user at the root tab.
+  - Added `VisualViewport` height synchronization (`--iz-vvh`) in `main.tsx` and form modals so Gboard / Samsung Keyboard never obscures submit actions.
+  - Refined responsive breakpoints for compact Android phones (`320×640`+) and Android portrait/landscape tablets (`600×960`–`1440×900`, 3–4 column grids).
+- **Android Documentation & Showcase:** Added `docs/ANDROID_INSTALLATION_TR.md`, `docs/ANDROID_TABLET_INSTALLATION_TR.md`, `docs/ANDROID_COMPATIBILITY.md`, and Android phone/tablet showcase visuals in `README.md` and `README_TR.md`.
+
 ## [1.0.2] — 2026-12-09
 
 ### Fixed

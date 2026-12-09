@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import type {
   CollectionSortOption,
@@ -403,6 +403,145 @@ export const App: React.FC = () => {
       window.removeEventListener('touchend', onTouchEnd);
     };
   }, [canGoBackOneLevel, hasBlockingOverlay, handleGoBackOneLevel]);
+
+  // Android System Back Button & Gesture Navigation (History API sync)
+  const navDepth =
+    (selectedCollectionId ||
+    isDiscoverOpen ||
+    isFavoritesOpen ||
+    isCompletedOpen ||
+    isMyDataOpen ||
+    isAboutOpen
+      ? 1
+      : 0) +
+    (selectedIzId || previewTemplate ? 1 : 0) +
+    (izModal.open ||
+    collectionModal.open ||
+    isEditProfileOpen ||
+    izToShare ||
+    collectionToDelete ||
+    izToDelete ||
+    izToMove ||
+    linkTargetState ||
+    celebratingCollection
+      ? 1
+      : 0) +
+    (viewerState.open ? 1 : 0);
+
+  const prevNavDepthRef = useRef<number>(0);
+  const suppressPopCountRef = useRef<number>(0);
+  const formBackArmedAtRef = useRef<number>(0);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.history?.pushState) return;
+    const prev = prevNavDepthRef.current;
+    if (navDepth > prev) {
+      for (let d = prev + 1; d <= navDepth; d++) {
+        window.history.pushState({ izNav: true, depth: d }, '');
+      }
+    } else if (navDepth < prev) {
+      const delta = prev - navDepth;
+      if (window.history.state?.izNav) {
+        suppressPopCountRef.current += 1;
+        window.history.go(-delta);
+      }
+    }
+    prevNavDepthRef.current = navDepth;
+    if (!izModal.open && !collectionModal.open && !isEditProfileOpen) {
+      formBackArmedAtRef.current = 0;
+    }
+  }, [collectionModal.open, isEditProfileOpen, izModal.open, navDepth]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const handlePopState = () => {
+      if (suppressPopCountRef.current > 0) {
+        suppressPopCountRef.current -= 1;
+        return;
+      }
+
+      // Close topmost overlay first
+      if (viewerState.open) {
+        prevNavDepthRef.current = Math.max(0, navDepth - 1);
+        setViewerState((prev) => ({ ...prev, open: false }));
+        return;
+      }
+      if (izToShare) {
+        prevNavDepthRef.current = Math.max(0, navDepth - 1);
+        setIzToShare(null);
+        return;
+      }
+      if (collectionToDelete) {
+        prevNavDepthRef.current = Math.max(0, navDepth - 1);
+        setCollectionToDelete(null);
+        return;
+      }
+      if (izToDelete) {
+        prevNavDepthRef.current = Math.max(0, navDepth - 1);
+        setIzToDelete(null);
+        return;
+      }
+      if (izToMove) {
+        prevNavDepthRef.current = Math.max(0, navDepth - 1);
+        setIzToMove(null);
+        return;
+      }
+      if (linkTargetState) {
+        prevNavDepthRef.current = Math.max(0, navDepth - 1);
+        setLinkTargetState(null);
+        return;
+      }
+      if (celebratingCollection) {
+        prevNavDepthRef.current = Math.max(0, navDepth - 1);
+        setCelebratingCollection(null);
+        return;
+      }
+
+      // Guard form modals against accidental single back-press data loss
+      if (izModal.open || collectionModal.open || isEditProfileOpen) {
+        const now = Date.now();
+        if (now - formBackArmedAtRef.current > 3000) {
+          formBackArmedAtRef.current = now;
+          window.history.pushState({ izNav: true, depth: navDepth }, '');
+          showToast('Formu kapatmak için tekrar geri basın');
+          return;
+        }
+        formBackArmedAtRef.current = 0;
+        prevNavDepthRef.current = Math.max(0, navDepth - 1);
+        if (izModal.open) {
+          setIzModal((prev) => ({ ...prev, open: false, targetObjective: null }));
+        } else if (collectionModal.open) {
+          setCollectionModal((prev) => ({ ...prev, open: false, openCoverPicker: false }));
+        } else if (isEditProfileOpen) {
+          setIsEditProfileOpen(false);
+        }
+        return;
+      }
+
+      if (canGoBackOneLevel) {
+        prevNavDepthRef.current = Math.max(0, navDepth - 1);
+        handleGoBackOneLevel();
+      }
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, [
+    canGoBackOneLevel,
+    celebratingCollection,
+    collectionModal.open,
+    collectionToDelete,
+    handleGoBackOneLevel,
+    isEditProfileOpen,
+    izModal.open,
+    izToDelete,
+    izToMove,
+    izToShare,
+    linkTargetState,
+    navDepth,
+    showToast,
+    viewerState.open,
+  ]);
 
   const handleApplyPwaUpdate = useCallback(() => {
     const hasBlockingWork =

@@ -177,7 +177,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               onPointerCancel={handlePointerEnd}
               className="relative w-full max-w-[460px] md:max-w-[900px] flex items-center justify-center touch-pan-y select-none overflow-hidden py-3"
               style={{
-                height: 'clamp(404px, 54dvh, 476px)',
+                height: 'clamp(340px, 52dvh, 476px)',
               }}
             >
               {collections.map((collection, idx) => {

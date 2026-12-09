@@ -1,12 +1,21 @@
 import { broadcastCrossTabEvent, isCrossTabRestoreLocked } from '../backup/crossTabLock';
 
-export const APP_VERSION = '1.0.2';
+export const APP_VERSION = '1.1.0';
+
+export interface BeforeInstallPromptEvent extends Event {
+  readonly platforms: string[];
+  readonly userChoice: Promise<{ outcome: 'accepted' | 'dismissed'; platform: string }>;
+  prompt(): Promise<void>;
+}
 
 export interface PwaRuntimeState {
   supported: boolean;
   isProduction: boolean;
   isStandalone: boolean;
   isIosDevice: boolean;
+  isAndroidDevice: boolean;
+  canInstallPrompt: boolean;
+  installing: boolean;
   isOnline: boolean;
   offlineReady: boolean;
   cachedCount: number;
@@ -21,6 +30,7 @@ type Listener = (state: PwaRuntimeState) => void;
 const listeners = new Set<Listener>();
 let activeRegistration: ServiceWorkerRegistration | null = null;
 let waitingWorker: ServiceWorker | null = null;
+let deferredInstallPrompt: BeforeInstallPromptEvent | null = null;
 let reloadScheduled = false;
 
 function detectStandalone(): boolean {
@@ -40,11 +50,20 @@ function detectIosDevice(): boolean {
   return isClassicIos || isIpadOs;
 }
 
+function detectAndroidDevice(): boolean {
+  if (typeof navigator === 'undefined') return false;
+  const ua = navigator.userAgent || '';
+  return /Android/i.test(ua);
+}
+
 let state: PwaRuntimeState = {
   supported: typeof navigator !== 'undefined' && 'serviceWorker' in navigator,
   isProduction: import.meta.env.PROD,
   isStandalone: detectStandalone(),
   isIosDevice: detectIosDevice(),
+  isAndroidDevice: detectAndroidDevice(),
+  canInstallPrompt: false,
+  installing: false,
   isOnline: typeof navigator !== 'undefined' ? navigator.onLine : true,
   offlineReady: false,
   cachedCount: 0,
@@ -141,6 +160,30 @@ export function initPwaManager(): void {
   window.addEventListener('online', () => setState({ isOnline: true }));
   window.addEventListener('offline', () => setState({ isOnline: false }));
 
+  // Capture real Chromium/Android beforeinstallprompt event without faking UI
+  window.addEventListener('beforeinstallprompt', (event) => {
+    const installEvent = event as BeforeInstallPromptEvent;
+    if (typeof installEvent.prompt !== 'function') return;
+    installEvent.preventDefault();
+    deferredInstallPrompt = installEvent;
+    setState({ canInstallPrompt: !detectStandalone() });
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredInstallPrompt = null;
+    setState({ isStandalone: true, canInstallPrompt: false, installing: false });
+  });
+
+  const standaloneMq = window.matchMedia?.('(display-mode: standalone)');
+  if (standaloneMq && typeof standaloneMq.addEventListener === 'function') {
+    standaloneMq.addEventListener('change', (e) => {
+      if (e.matches) {
+        deferredInstallPrompt = null;
+        setState({ isStandalone: true, canInstallPrompt: false });
+      }
+    });
+  }
+
   if (!state.supported) return;
 
   // Development safety: unregister any stale Service Worker so Vite HMR never breaks
@@ -224,4 +267,29 @@ export function applySafePwaUpdate(hasActiveBlockingWork: boolean): {
   broadcastCrossTabEvent('sw-update-activating');
   target.postMessage({ type: 'SKIP_WAITING' });
   return { started: true };
+}
+
+/**
+ * Triggers the real browser PWA install prompt when `beforeinstallprompt` has been received.
+ * Never fabricates a fake installation dialog when unsupported.
+ */
+export async function triggerPwaInstall(): Promise<'accepted' | 'dismissed' | 'unavailable'> {
+  if (!deferredInstallPrompt || state.isStandalone) {
+    return 'unavailable';
+  }
+  setState({ installing: true });
+  try {
+    await deferredInstallPrompt.prompt();
+    const choice = await deferredInstallPrompt.userChoice;
+    if (choice.outcome === 'accepted') {
+      deferredInstallPrompt = null;
+      setState({ canInstallPrompt: false, installing: false });
+      return 'accepted';
+    }
+    setState({ installing: false });
+    return 'dismissed';
+  } catch {
+    setState({ installing: false });
+    return 'unavailable';
+  }
 }

@@ -6,18 +6,18 @@
 
 <p align="center">
   <strong>Collect the moments that make you.</strong><br />
-  A calm, privacy-first personal collection &amp; memory journal for iPhone, iPad, and the web.
+  A calm, privacy-first personal collection &amp; memory journal for iPhone, iPad, Android, Android Tablet, and Web.
 </p>
 
 <p align="center">
   <a href="https://iz-app.iz-app.workers.dev"><strong>Live App</strong></a> ·
   <a href="README_TR.md">Türkçe</a> ·
-  <a href="CHANGELOG.md">v1.0.0</a> ·
+  <a href="CHANGELOG.md">v1.1.0</a> ·
   <a href="LICENSE">MIT License</a>
 </p>
 
 <p align="center">
-  <code>v1.0.0</code> · <code>React 19</code> · <code>TypeScript</code> · <code>Local-First PWA</code> · <code>iPhone &amp; iPad</code> · <code>MIT</code>
+  <code>v1.1.0</code> · <code>React 19</code> · <code>TypeScript</code> · <code>Local-First PWA</code> · <code>iPhone · iPad · Android · Android Tablet · Web</code> · <code>MIT</code>
 </p>
 
 <p align="center">
@@ -46,6 +46,10 @@ Everything lives strictly on your device in IndexedDB. There are no accounts, no
   <img src="docs/showcase/ipad.webp" alt="iPad landscape layout" width="760" />
 </p>
 
+| Android Phone | Android Tablet (Landscape) |
+| :---: | :---: |
+| <img src="docs/showcase/android-phone-home.png" alt="Android phone home screen" width="210" /> | <img src="docs/showcase/android-tablet-landscape.png" alt="Android tablet landscape layout" width="520" /> |
+
 ---
 
 ## Key Features
@@ -68,14 +72,20 @@ Open directly on iPhone, iPad, or desktop:
 
 ---
 
-## Installing on iPhone & iPad
+## Installing on iPhone, iPad & Android
 
+### Android Phone & Tablet (Google Chrome)
+1. Open **https://iz-app.iz-app.workers.dev** in **Google Chrome**.
+2. Open **Profile → İz Hakkında** and tap **İz'i Cihazına Kur** (when prompted by Chrome), or tap Chrome's menu (**⋮**) → **Install app**.
+3. Launch **İz** from your Home Screen or App Drawer for the full-screen standalone experience.
+
+### iPhone & iPad (Safari)
 1. Open **https://iz-app.iz-app.workers.dev** in **Safari**.
 2. Tap the **Share** button in Safari's toolbar.
 3. Select **Add to Home Screen** and tap **Add**.
 4. Launch **İz** from your Home Screen for the full-screen standalone experience.
 
-For detailed Turkish guides, see [docs/IPHONE_INSTALLATION_TR.md](docs/IPHONE_INSTALLATION_TR.md) and [docs/IPAD_INSTALLATION_TR.md](docs/IPAD_INSTALLATION_TR.md).
+Detailed guides: [iPhone (TR)](docs/IPHONE_INSTALLATION_TR.md) · [iPad (TR)](docs/IPAD_INSTALLATION_TR.md) · [Android (TR)](docs/ANDROID_INSTALLATION_TR.md) · [Android Tablet (TR)](docs/ANDROID_TABLET_INSTALLATION_TR.md) · [Android Compatibility](docs/ANDROID_COMPATIBILITY.md)
 
 ---
 

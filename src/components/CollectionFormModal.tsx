@@ -355,7 +355,7 @@ export const CollectionFormModal: React.FC<CollectionFormModalProps> = ({
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 24, opacity: 0 }}
             transition={{ type: 'spring', stiffness: 360, damping: 34 }}
-            className="relative flex flex-col w-full h-[100dvh] md:h-auto md:max-h-[90dvh] md:max-w-[440px] bg-[#F7F5F4] md:rounded-[34px] md:shadow-[0_24px_60px_rgba(24,20,20,0.16)] overflow-y-auto no-scrollbar"
+            className="relative flex flex-col w-full h-[var(--iz-vvh,100dvh)] md:h-auto md:max-h-[90dvh] md:max-w-[440px] bg-[#F7F5F4] md:rounded-[34px] md:shadow-[0_24px_60px_rgba(24,20,20,0.16)] overflow-y-auto no-scrollbar"
             style={{
               paddingTop: 'max(16px, calc(10px + env(safe-area-inset-top, 0px)))',
               paddingBottom: 'max(26px, calc(16px + env(safe-area-inset-bottom, 0px)))',

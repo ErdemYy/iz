@@ -6,18 +6,18 @@
 
 <p align="center">
   <strong>Hayatının koleksiyonları.</strong><br />
-  iPhone, iPad ve web için gizlilik odaklı, sakin ve fotoğraf merkezli kişisel koleksiyon ve anı günlüğü.
+  iPhone, iPad, Android telefon, Android tablet ve web için gizlilik odaklı, sakin ve fotoğraf merkezli kişisel koleksiyon ve anı günlüğü.
 </p>
 
 <p align="center">
   <a href="https://iz-app.iz-app.workers.dev"><strong>Canlı Uygulama</strong></a> ·
   <a href="README.md">English</a> ·
-  <a href="CHANGELOG.md">v1.0.0</a> ·
+  <a href="CHANGELOG.md">v1.1.0</a> ·
   <a href="LICENSE">MIT Lisansı</a>
 </p>
 
 <p align="center">
-  <code>v1.0.0</code> · <code>React 19</code> · <code>TypeScript</code> · <code>Yerel Öncelikli PWA</code> · <code>iPhone &amp; iPad</code> · <code>MIT</code>
+  <code>v1.1.0</code> · <code>React 19</code> · <code>TypeScript</code> · <code>Yerel Öncelikli PWA</code> · <code>iPhone · iPad · Android · Android Tablet · Web</code> · <code>MIT</code>
 </p>
 
 <p align="center">
@@ -46,6 +46,10 @@ Tüm verilerin yalnızca kendi cihazında (IndexedDB) saklanır. Üyelik, sunucu
   <img src="docs/showcase/ipad.webp" alt="iPad yatay görünüm" width="760" />
 </p>
 
+| Android Telefon | Android Tablet (Yatay) |
+| :---: | :---: |
+| <img src="docs/showcase/android-phone-home.png" alt="Android telefon ana ekran" width="210" /> | <img src="docs/showcase/android-tablet-landscape.png" alt="Android tablet yatay görünüm" width="520" /> |
+
 ---
 
 ## Temel Özellikler
@@ -66,13 +70,18 @@ Tüm verilerin yalnızca kendi cihazında (IndexedDB) saklanır. Üyelik, sunucu
 
 ---
 
-## iPhone ve iPad Kurulumu
+## iPhone, iPad ve Android Kurulumu
 
+### Android Telefon & Tablet (Google Chrome)
+1. **Google Chrome** ile **https://iz-app.iz-app.workers.dev** adresini açın.
+2. **Profil → İz Hakkında → İz'i Cihazına Kur** butonuna veya Chrome menüsü (**⋮**) → **Uygulamayı yükle** seçeneğine dokunun.
+
+### iPhone & iPad (Safari)
 1. **Safari** ile **https://iz-app.iz-app.workers.dev** adresini açın.
 2. Araç çubuğundaki **Paylaş** simgesine dokunun.
 3. **Ana Ekrana Ekle** → **Ekle** adımlarını izleyin.
 
-Ayrıntılı rehberler: [iPhone Kurulum Rehberi](docs/IPHONE_INSTALLATION_TR.md) · [iPad Kurulum Rehberi](docs/IPAD_INSTALLATION_TR.md)
+Ayrıntılı rehberler: [iPhone](docs/IPHONE_INSTALLATION_TR.md) · [iPad](docs/IPAD_INSTALLATION_TR.md) · [Android Telefon](docs/ANDROID_INSTALLATION_TR.md) · [Android Tablet](docs/ANDROID_TABLET_INSTALLATION_TR.md) · [Android Uyumluluk](docs/ANDROID_COMPATIBILITY.md)
 
 ---
 

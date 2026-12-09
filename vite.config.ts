@@ -59,13 +59,13 @@ function izPwaServiceWorkerPlugin(): Plugin {
       }
 
       const buildHash = hash.digest('hex').slice(0, 10);
-      const cacheName = `iz-pwa-v1.0.2-${buildHash}`;
+      const cacheName = `iz-pwa-v1.1.0-${buildHash}`;
       const precacheList = Array.from(new Set(['/', ...precachePaths]));
 
       const swSource = `/* İz Production Service Worker — Auto-generated at build time */
 const CACHE_NAME = ${JSON.stringify(cacheName)};
 const CACHE_PREFIX = 'iz-pwa-';
-const APP_VERSION = '1.0.2';
+const APP_VERSION = '1.1.0';
 const PRECACHE_URLS = ${JSON.stringify(precacheList, null, 2)};
 
 self.addEventListener('install', (event) => {

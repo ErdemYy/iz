@@ -39,7 +39,7 @@ export const DiscoverScreen: React.FC<DiscoverScreenProps> = ({
         </div>
       </div>
 
-      <div className="w-full max-w-[460px] md:max-w-[780px] mx-auto px-[24px] md:px-10">
+      <div className="w-full max-w-[460px] md:max-w-[780px] lg:max-w-[960px] mx-auto px-[24px] md:px-10">
         {/* Header */}
         <header>
           <h1 className="mt-[4px] text-[32px] md:text-[36px] font-bold leading-[1.08] tracking-[-0.028em] text-[#18181A]">
@@ -50,10 +50,10 @@ export const DiscoverScreen: React.FC<DiscoverScreenProps> = ({
           </p>
         </header>
 
-        {/* Photo-first 2-column (iPad 3-column) template grid */}
+        {/* Photo-first 2-column (tablet 3-column, wide landscape 4-column) template grid */}
         <section
           aria-label="Hazır koleksiyonlar"
-          className="mt-[24px] grid grid-cols-2 md:grid-cols-3 gap-[12px] md:gap-[16px]"
+          className="mt-[24px] grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-[12px] md:gap-[16px]"
         >
           {COLLECTION_TEMPLATES.map((template) => (
             <motion.button

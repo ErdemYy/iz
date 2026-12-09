@@ -3,9 +3,10 @@ import { motion } from 'motion/react';
 import {
   APP_VERSION,
   checkForPwaUpdate,
+  triggerPwaInstall,
   type PwaRuntimeState,
 } from '../pwa/swManager';
-import { ChevronLeftIcon, CheckCircleIcon, ShieldIcon } from './Icons';
+import { ChevronLeftIcon, CheckCircleIcon, DownloadIcon, ShieldIcon } from './Icons';
 
 interface AboutAppScreenProps {
   pwa: PwaRuntimeState;
@@ -22,6 +23,18 @@ export const AboutAppScreen: React.FC<AboutAppScreenProps> = ({
 }) => {
   const [checkingUpdate, setCheckingUpdate] = useState(false);
   const [showInstallGuide, setShowInstallGuide] = useState(!pwa.isStandalone);
+  const [guidePlatform, setGuidePlatform] = useState<'android' | 'ios'>(
+    pwa.isAndroidDevice ? 'android' : 'ios'
+  );
+
+  const handleInstallApp = async () => {
+    const res = await triggerPwaInstall();
+    if (res === 'accepted') {
+      onFeedback('İz cihazına kuruluyor.');
+    } else if (res === 'unavailable') {
+      onFeedback('Kurulum için aşağıdaki tarayıcı adımlarını izleyebilirsin.');
+    }
+  };
 
   const handleCheckUpdate = async () => {
     setCheckingUpdate(true);
@@ -144,12 +157,12 @@ export const AboutAppScreen: React.FC<AboutAppScreenProps> = ({
           </div>
         </section>
 
-        {/* iPhone & iPad Installation Guide (only expanded when not already standalone) */}
+        {/* Platform-Appropriate Installation Section (hidden when already standalone) */}
         {!pwa.isStandalone && (
-          <section aria-label="iPhone ve iPad kurulum rehberi" className="mt-6">
+          <section aria-label="Cihaza kurulum" className="mt-6">
             <div className="flex items-center justify-between px-1">
               <h2 className="text-[13px] font-semibold uppercase tracking-[0.04em] text-[#787576]">
-                Ana Ekrana Ekleme (iPhone & iPad)
+                Cihaza Kurulum
               </h2>
               <button
                 type="button"
@@ -160,25 +173,102 @@ export const AboutAppScreen: React.FC<AboutAppScreenProps> = ({
               </button>
             </div>
 
+            {/* Real Chromium / Android beforeinstallprompt CTA */}
+            {pwa.canInstallPrompt && (
+              <div className="mt-2.5 rounded-[22px] bg-white/88 border border-white p-5 shadow-[0_6px_18px_rgba(24,20,20,0.04)] flex flex-col gap-3">
+                <p className="text-[14px] leading-[1.5] text-[#454344]">
+                  İz&apos;i doğrudan ana ekranına uygulama olarak kurabilir, tam ekran ve çevrimdışı kullanabilirsin.
+                </p>
+                <button
+                  type="button"
+                  data-testid="pwa-install-btn"
+                  disabled={pwa.installing}
+                  onClick={handleInstallApp}
+                  className="w-full h-[46px] rounded-full bg-[#1C1C1E] text-white text-[14.5px] font-medium inline-flex items-center justify-center gap-2 shadow-[0_8px_20px_rgba(24,24,26,0.16)] cursor-pointer active:scale-[0.98] transition-transform disabled:opacity-55"
+                >
+                  <DownloadIcon size={17} />
+                  <span>{pwa.installing ? 'Kurulum açılıyor...' : "İz'i Cihazına Kur"}</span>
+                </button>
+              </div>
+            )}
+
             {showInstallGuide && (
-              <div className="mt-2.5 rounded-[22px] bg-white/88 border border-white p-5 shadow-[0_6px_18px_rgba(24,20,20,0.04)] space-y-3 text-[14px] leading-[1.5] text-[#454344]">
-                <p>
-                  İz&apos;i iPhone veya iPad ana ekranına tam ekran uygulama olarak eklemek için Safari&apos;de şu adımları izle:
-                </p>
-                <ol className="list-decimal list-inside space-y-2 text-[#18181A]">
-                  <li>
-                    Uygulamayı <strong>Safari</strong> ile HTTPS adresi üzerinden aç.
-                  </li>
-                  <li>
-                    Alt veya üst araç çubuğundaki <strong>Paylaş</strong> simgesine dokun.
-                  </li>
-                  <li>
-                    Menüden <strong>Ana Ekrana Ekle</strong> seçeneğini seç ve sağ üstten <strong>Ekle</strong>&apos;ye dokun.
-                  </li>
-                </ol>
-                <p className="text-[13px] text-[#6E6C6D] pt-1">
-                  Ana ekrandan açıldığında tarayıcı çubuğu gizlenir ve ilk kurulum tamamlandığında internet olmadan da çalışır.
-                </p>
+              <div className="mt-2.5 rounded-[22px] bg-white/88 border border-white p-5 shadow-[0_6px_18px_rgba(24,20,20,0.04)] space-y-3.5 text-[14px] leading-[1.5] text-[#454344]">
+                {/* Platform Switcher */}
+                <div
+                  role="tablist"
+                  aria-label="Kurulum rehberi platformu"
+                  className="inline-flex p-[3px] rounded-full bg-[#EFECEB]"
+                >
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={guidePlatform === 'android'}
+                    onClick={() => setGuidePlatform('android')}
+                    className={`h-[30px] px-3.5 rounded-full text-[13px] font-medium transition-all cursor-pointer ${
+                      guidePlatform === 'android'
+                        ? 'bg-white text-[#18181A] shadow-[0_2px_6px_rgba(0,0,0,0.07)]'
+                        : 'text-[#666465]'
+                    }`}
+                  >
+                    Android
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={guidePlatform === 'ios'}
+                    onClick={() => setGuidePlatform('ios')}
+                    className={`h-[30px] px-3.5 rounded-full text-[13px] font-medium transition-all cursor-pointer ${
+                      guidePlatform === 'ios'
+                        ? 'bg-white text-[#18181A] shadow-[0_2px_6px_rgba(0,0,0,0.07)]'
+                        : 'text-[#666465]'
+                    }`}
+                  >
+                    iPhone &amp; iPad
+                  </button>
+                </div>
+
+                {guidePlatform === 'android' ? (
+                  <>
+                    <p>
+                      İz&apos;i Android telefon veya tabletine tam ekran uygulama olarak kurmak için <strong>Chrome</strong>&apos;da şu adımları izle:
+                    </p>
+                    <ol className="list-decimal list-inside space-y-2 text-[#18181A]">
+                      <li>
+                        Uygulamayı <strong>Google Chrome</strong> ile HTTPS adresi üzerinden aç.
+                      </li>
+                      <li>
+                        Sağ üstteki <strong>üç nokta (⋮)</strong> menüsüne dokun.
+                      </li>
+                      <li>
+                        <strong>Uygulamayı yükle</strong> veya <strong>Ana ekrana ekle</strong> seçeneğine dokun ve <strong>Yükle</strong> ile onayla.
+                      </li>
+                    </ol>
+                    <p className="text-[13px] text-[#6E6C6D] pt-1">
+                      Samsung Internet kullanıyorsan adres çubuğundaki indirme simgesinden veya menüden <strong>Sayfayı ekle → Ana ekran</strong> adımlarını kullanabilirsin.
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <p>
+                      İz&apos;i iPhone veya iPad ana ekranına tam ekran uygulama olarak eklemek için Safari&apos;de şu adımları izle:
+                    </p>
+                    <ol className="list-decimal list-inside space-y-2 text-[#18181A]">
+                      <li>
+                        Uygulamayı <strong>Safari</strong> ile HTTPS adresi üzerinden aç.
+                      </li>
+                      <li>
+                        Alt veya üst araç çubuğundaki <strong>Paylaş</strong> simgesine dokun.
+                      </li>
+                      <li>
+                        Menüden <strong>Ana Ekrana Ekle</strong> seçeneğini seç ve sağ üstten <strong>Ekle</strong>&apos;ye dokun.
+                      </li>
+                    </ol>
+                    <p className="text-[13px] text-[#6E6C6D] pt-1">
+                      Ana ekrandan açıldığında tarayıcı çubuğu gizlenir ve ilk kurulum tamamlandığında internet olmadan da çalışır.
+                    </p>
+                  </>
+                )}
               </div>
             )}
           </section>
@@ -198,7 +288,7 @@ export const AboutAppScreen: React.FC<AboutAppScreenProps> = ({
                 Tüm koleksiyonların, anıların ve fotoğrafların yalnızca kendi cihazında (IndexedDB) saklanır; hiçbir sunucuya veya bulut hesabına gönderilmez.
               </p>
               <p className="text-[13px] text-[#6E6C6D]">
-                Cihaz değiştirirken veya iPhone ile iPad arasında aktarım yapmak istediğinde <strong>Profil → Verilerim</strong> bölümünden <code>.izbackup</code> yedeği oluşturabilirsin.
+                Cihaz değiştirirken veya iPhone, iPad ve Android cihazlar arasında aktarım yapmak istediğinde <strong>Profil → Verilerim</strong> bölümünden <code>.izbackup</code> yedeği oluşturabilirsin.
               </p>
             </div>
           </div>

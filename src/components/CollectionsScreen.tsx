@@ -41,10 +41,10 @@ export const CollectionsScreen: React.FC<CollectionsScreenProps> = ({
         paddingTop: 'max(22px, calc(12px + env(safe-area-inset-top, 0px)))',
       }}
     >
-      <div className="w-full max-w-[460px] md:max-w-[760px] mx-auto px-[24px] md:px-10 pt-3">
-        <header className="flex items-start justify-between gap-3">
-          <div>
-            <h1 className="text-[32px] md:text-[36px] font-bold leading-[1.08] tracking-[-0.028em] text-[#18181A]">
+      <div className="w-full max-w-[460px] md:max-w-[760px] lg:max-w-[960px] mx-auto px-[20px] sm:px-[24px] md:px-10 pt-3">
+        <header className="flex items-start justify-between gap-2 sm:gap-3">
+          <div className="min-w-0">
+            <h1 className="text-[28px] sm:text-[32px] md:text-[36px] font-bold leading-[1.08] tracking-[-0.028em] text-[#18181A] truncate">
               Koleksiyonlar
             </h1>
             <p className="mt-[8px] text-[15px] text-[#5B595A]">
@@ -52,16 +52,16 @@ export const CollectionsScreen: React.FC<CollectionsScreenProps> = ({
             </p>
           </div>
 
-          <div className="flex items-center gap-[9px] mt-[2px]">
+          <div className="flex items-center gap-[8px] sm:gap-[9px] mt-[2px] shrink-0">
             {/* Minimal Discover Access */}
             <button
               type="button"
               aria-label="Keşfet"
               onClick={onOpenDiscover}
-              className="squircle-btn-light h-[46px] px-[14px] rounded-[16px] flex items-center justify-center gap-[6px] text-[#18181A] cursor-pointer active:scale-[0.94] transition-transform focus:outline-none focus-visible:ring-2 focus-visible:ring-[#18181A]/20"
+              className="squircle-btn-light h-[44px] sm:h-[46px] px-[11px] sm:px-[14px] rounded-[16px] flex items-center justify-center gap-[6px] text-[#18181A] cursor-pointer active:scale-[0.94] transition-transform focus:outline-none focus-visible:ring-2 focus-visible:ring-[#18181A]/20"
             >
               <CompassIcon size={18} />
-              <span className="text-[14px] font-medium">Keşfet</span>
+              <span className="hidden min-[360px]:inline text-[14px] font-medium">Keşfet</span>
             </button>
 
             {/* Compact Sort Menu Button */}
@@ -154,8 +154,8 @@ export const CollectionsScreen: React.FC<CollectionsScreenProps> = ({
             </button>
           </div>
         ) : (
-          /* Two-column visual grid on mobile, balanced 3-column grid on iPad */
-          <div className="mt-[24px] grid grid-cols-2 md:grid-cols-3 gap-[12px] md:gap-[16px]">
+          /* Two-column visual grid on mobile, 3-column on portrait tablet, 4-column on wide landscape tablet */
+          <div className="mt-[24px] grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-[12px] md:gap-[16px]">
             {collections.map((collection) => (
               <motion.button
                 key={collection.id}
