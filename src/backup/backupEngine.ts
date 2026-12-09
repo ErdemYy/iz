@@ -20,7 +20,7 @@ import {
 } from './backupCrypto';
 
 export const BACKUP_FORMAT_VERSION = 1;
-export const APPLICATION_VERSION = '1.0.1';
+export const APPLICATION_VERSION = '1.0.2';
 export const SUPPORTED_BACKUP_FORMAT_VERSIONS = [1];
 export const SUPPORTED_DB_SCHEMA_VERSIONS = [3, 4];
 

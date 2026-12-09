@@ -153,27 +153,34 @@ export const MyDataScreen: React.FC<MyDataScreenProps> = ({
       exit={{ opacity: 0 }}
       transition={{ duration: 0.22 }}
       className="min-h-[100dvh] w-full bg-[#F7F5F4] pb-[64px]"
-      style={{
-        paddingTop: 'max(18px, calc(12px + env(safe-area-inset-top, 0px)))',
-      }}
     >
+      {/* Sticky Header for iOS Standalone */}
+      <div
+        className="sticky top-0 z-30 w-full bg-[#F7F5F4]/88 backdrop-blur-md"
+        style={{
+          paddingTop: 'max(14px, calc(10px + env(safe-area-inset-top, 0px)))',
+        }}
+      >
+        <div className="w-full max-w-[460px] md:max-w-[680px] mx-auto px-[24px] md:px-10 pb-3">
+          <header className="flex items-center gap-3">
+            <button
+              type="button"
+              aria-label="Geri dön"
+              onClick={onBack}
+              className="-ml-[10px] w-[42px] h-[42px] rounded-full flex items-center justify-center text-[#18181A] cursor-pointer active:scale-90 transition-transform"
+            >
+              <ChevronLeftIcon size={23} strokeWidth={2.05} />
+            </button>
+            <div>
+              <h1 className="text-[28px] md:text-[32px] font-bold leading-[1.12] tracking-[-0.026em] text-[#18181A]">
+                Verilerim
+              </h1>
+            </div>
+          </header>
+        </div>
+      </div>
+
       <div className="w-full max-w-[460px] md:max-w-[680px] mx-auto px-[24px] md:px-10">
-        {/* Header */}
-        <header className="flex items-center gap-3">
-          <button
-            type="button"
-            aria-label="Geri dön"
-            onClick={onBack}
-            className="-ml-[10px] w-[42px] h-[42px] rounded-full flex items-center justify-center text-[#18181A] cursor-pointer active:scale-90 transition-transform"
-          >
-            <ChevronLeftIcon size={23} strokeWidth={2.05} />
-          </button>
-          <div>
-            <h1 className="text-[28px] md:text-[32px] font-bold leading-[1.12] tracking-[-0.026em] text-[#18181A]">
-              Verilerim
-            </h1>
-          </div>
-        </header>
 
         {/* Quiet Backup Reminder Banner */}
         {showReminderBanner && (

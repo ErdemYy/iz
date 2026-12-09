@@ -85,18 +85,18 @@ export const IzDetailScreen: React.FC<IzDetailScreenProps> = ({
           }}
         />
 
-        {/* Top Bar Overlay Actions */}
+        {/* Top Bar Overlay Actions — fixed so Back is always reachable in iOS standalone */}
         <div
-          className="absolute inset-x-0 top-0 z-20 flex items-center justify-between px-[16px] md:px-10 max-w-[820px] mx-auto pointer-events-none"
+          className="fixed inset-x-0 top-0 z-40 flex items-center justify-between px-[16px] md:px-10 max-w-[820px] mx-auto pointer-events-none"
           style={{
-            paddingTop: 'max(18px, calc(12px + env(safe-area-inset-top, 0px)))',
+            paddingTop: 'max(16px, calc(10px + env(safe-area-inset-top, 0px)))',
           }}
         >
           <button
             type="button"
             aria-label="Geri dön"
             onClick={onBack}
-            className="pointer-events-auto w-[42px] h-[42px] rounded-full bg-white/76 backdrop-blur-md border border-white/60 shadow-[0_4px_14px_rgba(0,0,0,0.08)] flex items-center justify-center text-[#18181A] cursor-pointer active:scale-90 transition-transform focus:outline-none focus-visible:ring-2 focus-visible:ring-[#18181A]/20"
+            className="pointer-events-auto w-[42px] h-[42px] rounded-full bg-white/82 backdrop-blur-md border border-white/70 shadow-[0_4px_14px_rgba(0,0,0,0.10)] flex items-center justify-center text-[#18181A] cursor-pointer active:scale-90 transition-transform focus:outline-none focus-visible:ring-2 focus-visible:ring-[#18181A]/20"
           >
             <ChevronLeftIcon size={22} strokeWidth={2.05} />
           </button>

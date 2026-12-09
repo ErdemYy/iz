@@ -2,6 +2,15 @@
 
 All notable changes to **İz** are documented in this file.
 
+## [1.0.2] — 2026-12-09
+
+### Fixed
+- **iOS Home Screen Icon (Inline Data URI):** Real-device iPhone testing confirmed that inlining the opaque `180×180` brand PNG directly into `<link rel="apple-touch-icon" href="data:image/png;base64,...">` at build time (`izInlineTouchIconPlugin`) resolves the iOS Safari WebClip icon fetch issue on `workers.dev` so the custom İz brand icon displays reliably on the Home Screen.
+- **iOS Standalone PWA Back Button & Navigation:**
+  - Added frosted high-contrast circular surfaces and `fixed` safe-area-aware positioning to top Back (`<`) and menu (`•••`) controls on `CollectionDetailScreen`, `IzDetailScreen`, and `TemplatePreviewScreen`, ensuring the Back button never blends into dark cover photos or scrolls off-screen in iOS standalone mode.
+  - Made the top Back header sticky with safe-area padding on `DiscoverScreen`, `FavoritesScreen`, `CompletedCollectionsScreen`, `MyDataScreen`, and `AboutAppScreen`.
+  - Added native-style left-edge swipe-back gesture support in `App.tsx` across all sub-screens for standalone iOS usage where Safari's browser toolbar is hidden.
+
 ## [1.0.1] — 2026-12-08
 
 ### Fixed

@@ -21,30 +21,37 @@ export const FavoritesScreen: React.FC<FavoritesScreenProps> = ({
       exit={{ opacity: 0 }}
       transition={{ duration: 0.22 }}
       className="min-h-[100dvh] w-full bg-[#FAF8F8] pb-[64px]"
-      style={{
-        paddingTop: 'max(18px, calc(12px + env(safe-area-inset-top, 0px)))',
-      }}
     >
+      {/* Sticky Header for iOS Standalone */}
+      <div
+        className="sticky top-0 z-30 w-full bg-[#FAF8F8]/88 backdrop-blur-md"
+        style={{
+          paddingTop: 'max(14px, calc(10px + env(safe-area-inset-top, 0px)))',
+        }}
+      >
+        <div className="w-full max-w-[460px] md:max-w-[740px] mx-auto px-[24px] md:px-10 pb-3">
+          <header className="flex items-center gap-3">
+            <button
+              type="button"
+              aria-label="Geri dön"
+              onClick={onBack}
+              className="-ml-[10px] w-[42px] h-[42px] rounded-full flex items-center justify-center text-[#18181A] cursor-pointer active:scale-90 transition-transform focus:outline-none focus-visible:ring-2 focus-visible:ring-[#18181A]/20"
+            >
+              <ChevronLeftIcon size={23} strokeWidth={2.05} />
+            </button>
+            <div>
+              <h1 className="text-[26px] md:text-[30px] font-bold leading-[1.12] tracking-[-0.025em] text-[#18181A]">
+                Favori İzler
+              </h1>
+              <p className="mt-[2px] text-[14.5px] text-[#666465]">
+                {favorites.length} İz
+              </p>
+            </div>
+          </header>
+        </div>
+      </div>
+
       <div className="w-full max-w-[460px] md:max-w-[740px] mx-auto px-[24px] md:px-10">
-        {/* Header */}
-        <header className="flex items-center gap-3">
-          <button
-            type="button"
-            aria-label="Geri dön"
-            onClick={onBack}
-            className="-ml-[10px] w-[42px] h-[42px] rounded-full flex items-center justify-center text-[#18181A] cursor-pointer active:scale-90 transition-transform focus:outline-none focus-visible:ring-2 focus-visible:ring-[#18181A]/20"
-          >
-            <ChevronLeftIcon size={23} strokeWidth={2.05} />
-          </button>
-          <div>
-            <h1 className="text-[26px] md:text-[30px] font-bold leading-[1.12] tracking-[-0.025em] text-[#18181A]">
-              Favori İzler
-            </h1>
-            <p className="mt-[2px] text-[14.5px] text-[#666465]">
-              {favorites.length} İz
-            </p>
-          </div>
-        </header>
 
         {favorites.length === 0 ? (
           <div className="mt-[42px] rounded-[28px] bg-white/82 border border-white shadow-[0_14px_34px_-14px_rgba(24,20,20,0.08)] px-7 py-14 flex flex-col items-center text-center">

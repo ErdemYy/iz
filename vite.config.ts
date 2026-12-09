@@ -59,13 +59,13 @@ function izPwaServiceWorkerPlugin(): Plugin {
       }
 
       const buildHash = hash.digest('hex').slice(0, 10);
-      const cacheName = `iz-pwa-v1.0.1-${buildHash}`;
+      const cacheName = `iz-pwa-v1.0.2-${buildHash}`;
       const precacheList = Array.from(new Set(['/', ...precachePaths]));
 
       const swSource = `/* İz Production Service Worker — Auto-generated at build time */
 const CACHE_NAME = ${JSON.stringify(cacheName)};
 const CACHE_PREFIX = 'iz-pwa-';
-const APP_VERSION = '1.0.1';
+const APP_VERSION = '1.0.2';
 const PRECACHE_URLS = ${JSON.stringify(precacheList, null, 2)};
 
 self.addEventListener('install', (event) => {
@@ -213,8 +213,27 @@ self.addEventListener('fetch', (event) => {
   };
 }
 
+/**
+ * iOS Safari "Add to Home Screen" could not download the touch icon over the network
+ * for this origin (verified on a real iPhone: a data: URI icon works, a network icon does not).
+ * Inline the 180x180 opaque PNG into index.html at build time so no icon request is needed.
+ */
+function izInlineTouchIconPlugin(): Plugin {
+  return {
+    name: 'iz-inline-touch-icon',
+    transformIndexHtml: {
+      order: 'pre',
+      handler(html) {
+        const iconPath = path.resolve(process.cwd(), 'public', 'iz-touch-icon-180.png');
+        const dataUri = `data:image/png;base64,${fs.readFileSync(iconPath).toString('base64')}`;
+        return html.replace('%IZ_TOUCH_ICON_DATA_URI%', dataUri);
+      },
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react(), tailwindcss(), izPwaServiceWorkerPlugin()],
+  plugins: [react(), tailwindcss(), izInlineTouchIconPlugin(), izPwaServiceWorkerPlugin()],
   server: {
     host: true,
     port: 5173,

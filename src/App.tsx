@@ -314,6 +314,96 @@ export const App: React.FC = () => {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   };
 
+  // iOS Standalone PWA: left-edge swipe-back gesture across all sub-screens
+  const hasBlockingOverlay =
+    viewerState.open ||
+    izModal.open ||
+    collectionModal.open ||
+    isEditProfileOpen ||
+    Boolean(izToShare) ||
+    Boolean(collectionToDelete) ||
+    Boolean(izToDelete) ||
+    Boolean(izToMove) ||
+    Boolean(linkTargetState) ||
+    Boolean(celebratingCollection);
+
+  const canGoBackOneLevel =
+    Boolean(selectedIzId) ||
+    Boolean(previewTemplate) ||
+    isDiscoverOpen ||
+    isFavoritesOpen ||
+    isCompletedOpen ||
+    isMyDataOpen ||
+    isAboutOpen ||
+    Boolean(selectedCollectionId);
+
+  const handleGoBackOneLevel = useCallback(() => {
+    if (selectedIzId) {
+      setSelectedIzId(null);
+    } else if (previewTemplate) {
+      setPreviewTemplate(null);
+    } else if (isDiscoverOpen) {
+      setIsDiscoverOpen(false);
+    } else if (isFavoritesOpen) {
+      setIsFavoritesOpen(false);
+    } else if (isCompletedOpen) {
+      setIsCompletedOpen(false);
+    } else if (isMyDataOpen) {
+      setIsMyDataOpen(false);
+    } else if (isAboutOpen) {
+      setIsAboutOpen(false);
+    } else if (selectedCollectionId) {
+      setSelectedCollectionId(null);
+    }
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  }, [
+    isAboutOpen,
+    isCompletedOpen,
+    isDiscoverOpen,
+    isFavoritesOpen,
+    isMyDataOpen,
+    previewTemplate,
+    selectedCollectionId,
+    selectedIzId,
+  ]);
+
+  useEffect(() => {
+    if (!canGoBackOneLevel || hasBlockingOverlay) return;
+    let startX: number | null = null;
+    let startY: number | null = null;
+
+    const onTouchStart = (e: TouchEvent) => {
+      if (e.touches.length !== 1) return;
+      const t = e.touches[0];
+      if (t.clientX <= 28) {
+        startX = t.clientX;
+        startY = t.clientY;
+      } else {
+        startX = null;
+        startY = null;
+      }
+    };
+
+    const onTouchEnd = (e: TouchEvent) => {
+      if (startX === null || startY === null || e.changedTouches.length !== 1) return;
+      const t = e.changedTouches[0];
+      const dx = t.clientX - startX;
+      const dy = Math.abs(t.clientY - startY);
+      startX = null;
+      startY = null;
+      if (dx >= 68 && dy < 55) {
+        handleGoBackOneLevel();
+      }
+    };
+
+    window.addEventListener('touchstart', onTouchStart, { passive: true });
+    window.addEventListener('touchend', onTouchEnd, { passive: true });
+    return () => {
+      window.removeEventListener('touchstart', onTouchStart);
+      window.removeEventListener('touchend', onTouchEnd);
+    };
+  }, [canGoBackOneLevel, hasBlockingOverlay, handleGoBackOneLevel]);
+
   const handleApplyPwaUpdate = useCallback(() => {
     const hasBlockingWork =
       izModal.open || collectionModal.open || isMyDataOpen || isRestoreLocked();

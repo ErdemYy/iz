@@ -19,13 +19,15 @@ export const DiscoverScreen: React.FC<DiscoverScreenProps> = ({
       exit={{ opacity: 0 }}
       transition={{ duration: 0.22 }}
       className="min-h-[100dvh] w-full bg-[#F7F5F4] pb-[64px]"
-      style={{
-        paddingTop: 'max(18px, calc(12px + env(safe-area-inset-top, 0px)))',
-      }}
     >
-      <div className="w-full max-w-[460px] md:max-w-[780px] mx-auto px-[24px] md:px-10">
-        {/* Header */}
-        <header>
+      {/* Sticky Back Bar for iOS Standalone */}
+      <div
+        className="sticky top-0 z-30 w-full bg-[#F7F5F4]/88 backdrop-blur-md"
+        style={{
+          paddingTop: 'max(14px, calc(10px + env(safe-area-inset-top, 0px)))',
+        }}
+      >
+        <div className="w-full max-w-[460px] md:max-w-[780px] mx-auto px-[24px] md:px-10 pb-2 flex items-center">
           <button
             type="button"
             aria-label="Geri dön"
@@ -34,8 +36,13 @@ export const DiscoverScreen: React.FC<DiscoverScreenProps> = ({
           >
             <ChevronLeftIcon size={23} strokeWidth={2.05} />
           </button>
+        </div>
+      </div>
 
-          <h1 className="mt-[6px] text-[32px] md:text-[36px] font-bold leading-[1.08] tracking-[-0.028em] text-[#18181A]">
+      <div className="w-full max-w-[460px] md:max-w-[780px] mx-auto px-[24px] md:px-10">
+        {/* Header */}
+        <header>
+          <h1 className="mt-[4px] text-[32px] md:text-[36px] font-bold leading-[1.08] tracking-[-0.028em] text-[#18181A]">
             Keşfet
           </h1>
           <p className="mt-[8px] text-[15.5px] leading-[1.4] text-[#5B595A] max-w-[320px]">
